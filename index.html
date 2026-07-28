@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeeNema - Discover Movies, Series & More</title>
+  <link rel="icon" href="MEDIA/VeeNema Logo Circle Pic.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo" onclick="location.reload()">Vee<span>Nema</span></a>
+    
+    <div class="search-trigger" onclick="openSearch()">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Search Movies, Series...</span>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="openWatchlist()">
+        <i class="fa-solid fa-bookmark"></i>
+        <span>Watchlist (<span id="watchlist-count">0</span>)</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="top-categories">
+    <button class="pill-btn active" onclick="filterCategory('all', this)">All</button>
+    <button class="pill-btn" onclick="filterCategory('movie', this)">Movies</button>
+    <button class="pill-btn" onclick="filterCategory('tv', this)">TV Shows</button>
+    <button class="pill-btn" onclick="filterCategory('anime', this)">Anime</button>
+    <button class="pill-btn" onclick="filterCategory('asian', this)">Asian</button>
+  </div>
+
+  <div class="hero-container" id="hero-carousel">
+    <div class="carousel-controls">
+      <button class="control-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="control-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <section class="section-block">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Trending</h2>
+      </div>
+      <div class="top-categories" style="padding:0;">
+        <button class="pill-btn active" onclick="loadTrending('day', this)">Day</button>
+        <button class="pill-btn" onclick="loadTrending('week', this)">Week</button>
+        <button class="pill-btn" onclick="loadTrending('month', this)">Month</button>
+      </div>
+    </div>
+    <div class="horizontal-scroll" id="trending-container"></div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2 class="section-title">Latest</h2>
+      <div class="top-categories" style="padding:0;">
+        <button class="pill-btn active" onclick="loadLatest('movie', this)">Movies</button>
+        <button class="pill-btn" onclick="loadLatest('tv', this)">TV Shows</button>
+      </div>
+    </div>
+    <div class="horizontal-scroll" id="latest-container"></div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2 class="section-title">Top Rated</h2>
+      <div class="top-categories" style="padding:0;">
+        <button class="pill-btn active" onclick="loadTopRated('movie', this)">Movies</button>
+        <button class="pill-btn" onclick="loadTopRated('tv', this)">TV Shows</button>
+      </div>
+    </div>
+    <div class="horizontal-scroll" id="top-rated-container"></div>
+  </section>
+
+  <div class="search-modal" id="search-modal">
+    <div class="search-box-container">
+      <div class="search-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Search movies, series..." oninput="handleSearch(this.value)">
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeSearch()"></i>
+      </div>
+      <div class="search-results-list" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="page-modal" id="grid-modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Watchlist</h2>
+      <button class="nav-btn" onclick="closeGridModal()"><i class="fa-solid fa-xmark"></i> Close</button>
+    </div>
+    <div class="grid-container" id="grid-container"></div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
