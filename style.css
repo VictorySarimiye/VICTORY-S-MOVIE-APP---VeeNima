@@ -163,6 +163,7 @@ header {
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -439,4 +440,409 @@ header {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 20px;
+}
+
+/* =========================================
+   CLICKABLE MOVIE / TV CARDS
+   ========================================= */
+
+.movie-card {
+  cursor: pointer;
+}
+
+
+/* =========================================
+   SEARCH RESULTS
+   ========================================= */
+
+.search-item {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-item:hover {
+  background: #1f1f23;
+}
+
+
+/* =========================================
+   MOVIE / TV DETAILS POPUP
+   ========================================= */
+
+.details-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
+  z-index: 5000;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 20px;
+
+  overflow-y: auto;
+}
+
+.details-modal.active {
+  display: flex;
+}
+
+
+.details-modal-content {
+  position: relative;
+
+  width: 95%;
+  max-width: 950px;
+
+  background: #16161a;
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7);
+
+  animation: detailsPopup 0.25s ease;
+}
+
+
+@keyframes detailsPopup {
+
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+
+/* BACKDROP */
+
+.details-backdrop {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 280px;
+
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0.7;
+}
+
+
+.details-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(22, 22, 26, 0.15),
+      rgba(22, 22, 26, 0.95) 90%
+    );
+}
+
+
+/* CLOSE BUTTON */
+
+.details-close-btn {
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.7);
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  color: white;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 20;
+
+  font-size: 1rem;
+
+  transition: 0.2s;
+}
+
+
+.details-close-btn:hover {
+  background: var(--accent-purple);
+  color: #000;
+}
+
+
+/* MAIN DETAILS AREA */
+
+.details-main {
+  position: relative;
+
+  z-index: 5;
+
+  display: flex;
+
+  gap: 30px;
+
+  padding: 190px 35px 35px;
+}
+
+
+/* POSTER */
+
+.details-poster-wrap {
+  width: 220px;
+
+  min-width: 220px;
+
+  align-self: flex-end;
+}
+
+
+.details-poster-wrap img {
+  width: 100%;
+
+  height: 325px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  border: 1px solid var(--border-color);
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.6);
+}
+
+
+/* DETAILS TEXT */
+
+.details-info {
+  flex: 1;
+
+  padding-top: 25px;
+}
+
+
+.details-type {
+  color: var(--accent-purple);
+
+  font-size: 0.78rem;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 8px;
+}
+
+
+.details-title {
+  font-size: 2.3rem;
+
+  line-height: 1.15;
+
+  margin-bottom: 12px;
+}
+
+
+.details-meta {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  color: var(--text-muted);
+
+  font-size: 0.9rem;
+
+  margin-bottom: 15px;
+}
+
+
+.details-dot {
+  color: #555;
+}
+
+
+.details-rating {
+  color: var(--star-color);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+
+.details-genres {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-bottom: 20px;
+}
+
+
+.details-genre {
+  background: #1f1f23;
+
+  border: 1px solid var(--border-color);
+
+  color: var(--text-muted);
+
+  padding: 5px 10px;
+
+  border-radius: 15px;
+
+  font-size: 0.75rem;
+}
+
+
+.details-info h3 {
+  font-size: 1rem;
+
+  margin-bottom: 8px;
+}
+
+
+.details-overview {
+  color: var(--text-muted);
+
+  line-height: 1.65;
+
+  font-size: 0.92rem;
+
+  max-width: 650px;
+}
+
+
+/* ACTION BUTTONS */
+
+.details-actions {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 22px;
+
+  flex-wrap: wrap;
+}
+
+
+.details-action-btn {
+  background: #1f1f23;
+
+  border: 1px solid var(--border-color);
+
+  color: white;
+
+  padding: 10px 16px;
+
+  border-radius: 20px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 0.85rem;
+
+  transition: 0.2s;
+}
+
+
+.details-action-btn:hover {
+  border-color: var(--accent-purple);
+
+  color: var(--accent-purple);
+}
+
+
+.details-action-btn.active {
+  background: var(--accent-purple);
+
+  border-color: var(--accent-purple);
+
+  color: #000;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .details-modal {
+    padding: 15px;
+  }
+
+  .details-main {
+    flex-direction: column;
+
+    padding:
+      190px
+      20px
+      25px;
+
+    gap: 15px;
+  }
+
+  .details-poster-wrap {
+    width: 150px;
+
+    min-width: 150px;
+
+    align-self: center;
+  }
+
+  .details-poster-wrap img {
+    height: 225px;
+  }
+
+  .details-info {
+    padding-top: 5px;
+  }
+
+  .details-title {
+    font-size: 1.7rem;
+  }
+
+  .details-backdrop {
+    height: 250px;
+  }
+
 }
